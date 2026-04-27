@@ -1,0 +1,138 @@
+.dashboardContainer {
+  padding: 80px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  min-height: calc(100vh - 80px);
+}
+
+.dashboardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 48px;
+  background-color: var(--surface);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+}
+
+.welcomeInfo h2 {
+  font-size: 2.25rem;
+  margin-bottom: 8px;
+  color: var(--text-main);
+}
+
+.welcomeInfo p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+.statusBadge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border-radius: var(--radius-full);
+  font-weight: 600;
+}
+
+.dashboardContent {
+  display: grid;
+  gap: 32px;
+  grid-template-columns: 1fr 2fr;
+}
+
+.card {
+  background-color: var(--surface);
+  padding: 32px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cardHeader h3 {
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+
+.profileDetails {
+  margin-bottom: 24px;
+}
+
+.profileDetails p {
+  margin-bottom: 12px;
+  color: var(--text-muted);
+}
+
+.profileDetails strong {
+  color: var(--text-main);
+}
+
+.editBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.emptyOrders {
+  text-align: center;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.emptyOrders p {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #EF4444;
+  color: white;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+}
+
+.logoutBtn:hover {
+  background-color: #DC2626;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 900px) {
+  .dashboardHeader {
+    flex-direction: column;
+    text-align: center;
+    gap: 24px;
+  }
+  .dashboardContent {
+    grid-template-columns: 1fr;
+  }
+}

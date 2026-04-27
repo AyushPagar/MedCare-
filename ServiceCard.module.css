@@ -1,0 +1,76 @@
+import React from 'react';
+import { X, Minus, Plus, ShoppingBag, ArrowRight, HeartPulse } from 'lucide-react';
+import { useCart } from '../context/CartContext';
+import { useNavigate } from 'react-router-dom';
+import styles from './AppointmentTray.module.css';
+
+const AppointmentTray = () => {
+  const { cartItems, isCartOpen, setIsCartOpen, addToCart, removeFromCart, clearCart, cartTotal } = useCart();
+  const navigate = useNavigate();
+
+  if (!isCartOpen) return null;
+
+  const handleBooking = () => {
+    setIsCartOpen(false);
+    navigate('/booking');
+  };
+
+  return (
+    <div className={styles.overlay}>
+      <div className={`${styles.tray} glass`}>
+        <div className={styles.header}>
+          <div className={styles.titleGroup}>
+            <HeartPulse className={styles.icon} />
+            <h2>Selected Services</h2>
+          </div>
+          <button className={styles.closeBtn} onClick={() => setIsCartOpen(false)}>
+            <X size={24} />
+          </button>
+        </div>
+
+        <div className={styles.content}>
+          {cartItems.length === 0 ? (
+            <div className={styles.empty}>
+              <HeartPulse size={64} className={styles.emptyIcon} />
+              <p>Your appointment tray is empty</p>
+              <button className="btn btn-primary" onClick={() => setIsCartOpen(false)}>
+                Explore Services
+              </button>
+            </div>
+          ) : (
+            <div className={styles.itemsList}>
+              {cartItems.map((item) => (
+                <div key={item._id} className={styles.item}>
+                  <img src={item.image} alt={item.name} className={styles.itemImage} />
+                  <div className={styles.itemInfo}>
+                    <h4>{item.name}</h4>
+                    <p className={styles.itemPrice}>₹{item.price}</p>
+                    <div className={styles.quantity}>
+                      <button onClick={() => removeFromCart(item._id)}><Minus size={16} /></button>
+                      <span>{item.quantity}</span>
+                      <button onClick={() => addToCart(item)}><Plus size={16} /></button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {cartItems.length > 0 && (
+          <div className={styles.footer}>
+            <div className={styles.total}>
+              <span>Estimated Total</span>
+              <span>₹{cartTotal}</span>
+            </div>
+            <button className={`${styles.bookingBtn} btn-primary`} onClick={handleBooking}>
+              Confirm Appointment <ArrowRight size={20} />
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AppointmentTray;
